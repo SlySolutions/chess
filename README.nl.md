@@ -1,7 +1,7 @@
 # SlyChess
 
 **Schaken tegen de computer, in de browser.**
-Eén HTML-bestand: geen server, geen account, geen cookies, geen statistieken en geen enkel netwerkverzoek. Nederlands en Engels.
+Eén HTML-bestand: geen account, geen cookies, geen statistieken en er wordt niets naar wie dan ook gestuurd. Te installeren als app en werkt offline. Nederlands en Engels.
 
 Live: **https://slysolutions.nl/chess/** (sinds 10 december 2026, op dit adres sinds 13 december 2026). https://slysolutions.nl/slychess/ verwijst door.
 
@@ -35,7 +35,17 @@ Het nerd-thema heeft pixelstukken en een paar extra's die de andere thema's niet
 
 ## Privacy als uitgangspunt
 
-De pagina doet geen enkel verzoek. Lettertypen, stukken en geluid zitten in het ene HTML-bestand (ongeveer 235 KB). De Content Security Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
+Er wordt niets naar wie dan ook gestuurd. Lettertypen, stukken en geluid zitten in het ene HTML-bestand (ongeveer 238 KB), en de code van de pagina kan zelf geen verbinding maken: de Content Security Policy is `default-src 'none'` zonder `connect-src`, dus de browser zelf houdt tegen dat er iets de pagina verlaat.
+
+Wat de browser wel ophaalt, en alleen bij slysolutions.nl zelf: de pagina (`index.html`), en voor installeren en offline gebruik `manifest.webmanifest`, `sw.js` en drie pictogrammen (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`). De deelafbeelding `og-image.png` wordt opgehaald door apps die een linkvoorbeeld tonen, niet door de pagina. Dat zijn gewone bestandsverzoeken, zoals bij elke webpagina; er gaat geen partij, geen instelling en geen kenmerk mee. Met niemand anders wordt iets gedeeld.
+
+## Installeren en offline
+
+Open https://slysolutions.nl/chess/ en kies "Installeren" (Chrome, Edge) of "Zet op beginscherm" (iPhone, Android). SlyChess opent dan in een eigen venster, met het paard als pictogram.
+
+Na het eerste bezoek werkt de app ook zonder verbinding. Een service worker (`sw.js`) bewaart een kopie van de pagina en toont die meteen; op de achtergrond haalt hij de pagina opnieuw op, en is die nieuwer, dan verschijnt een knop "Nieuwe versie laden". Hij herlaadt nooit uit zichzelf, dus een lopende partij wordt niet onderbroken. Je partij en instellingen blijven in de browser, zoals voorheen.
+
+Je kunt ook `site/chess/index.html` downloaden en vanaf schijf openen: dat werkt hetzelfde, alleen zonder installeren.
 
 - Instellingen, de lopende partij en de scores staan in de lokale opslag van de browser (`slychess_v1`). Het thema (`bb_theme`) wordt gedeeld met de andere Sly-apps.
 - Een deellink draagt de partij na de `#`; dat deel stuurt een browser nooit naar een server. Jij maakt de link en jij deelt hem.
@@ -61,7 +71,7 @@ python3 src/make_og.py
 python3 src/make_icon.py
 ```
 
-`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/chess/index.html`. `make_og.py` schrijft de deelafbeelding `site/chess/og-image.png` (heeft Pillow nodig). `make_icon.py` schrijft het pictogram, het paard uit de pixelstukken (`src/icon-tab.png` voor het tabblad, `src/icon-touch.png` voor een snelkoppeling op een telefoon; ook Pillow); `build.py` zet beide als data-URL in de pagina, dus er staat geen pictogrambestand op de server. Na een wijziging aan het pictogram eerst `make_icon.py` draaien, dan `build.py`. Plaatsen: beide bestanden uploaden naar `public_html/chess/`.
+`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/chess/index.html`. `make_og.py` schrijft de deelafbeelding `site/chess/og-image.png` (heeft Pillow nodig). `make_icon.py` schrijft het pictogram, het paard uit de pixelstukken (`src/icon-tab.png` voor het tabblad, `src/icon-touch.png` voor een snelkoppeling op een telefoon; ook Pillow); `build.py` zet beide als data-URL in de pagina. `make_icon.py` schrijft ook de drie pictogrammen van de geïnstalleerde app naar `site/chess/`. `manifest.webmanifest`, `sw.js` en `.htaccess` in `site/chess/` zijn met de hand geschreven. Na een wijziging aan het pictogram eerst `make_icon.py` draaien, dan `build.py`. Plaatsen: de bestanden in `site/chess/` uploaden naar `public_html/chess/` (na een wijziging aan de pagina alleen `index.html`).
 
 ## Adres
 

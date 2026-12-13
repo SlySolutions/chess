@@ -1,7 +1,7 @@
 # SlyChess
 
 **Play chess against the computer, in the browser.**
-A single HTML file: no server, no account, no cookies, no analytics, and not one network request. Dutch and English.
+A single HTML file: no account, no cookies, no analytics, and nothing is sent to anyone. Can be installed as an app and works offline. Dutch and English.
 
 Live: **https://slysolutions.nl/chess/** (since 10 December 2026, at this address since 13 December 2026). https://slysolutions.nl/slychess/ redirects there.
 
@@ -35,7 +35,17 @@ The nerd theme has pixel pieces and a few extras that the other themes do not sh
 
 ## Privacy by design
 
-The page makes no requests at all. Fonts, pieces and sounds are inside the one HTML file (about 235 KB). The Content Security Policy is `default-src 'none'`, so the browser itself stops anything from leaving the page.
+Nothing is sent to anyone. Fonts, pieces and sounds are inside the one HTML file (about 238 KB), and the page's own code cannot make a connection: the Content Security Policy is `default-src 'none'` without `connect-src`, so the browser itself stops anything from leaving the page.
+
+What the browser does fetch, and only from slysolutions.nl itself: the page (`index.html`), and for installing and offline use `manifest.webmanifest`, `sw.js` and three icons (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`). The share image `og-image.png` is fetched by apps that show a link preview, not by the page. Those are plain file requests, as for any web page; they carry no game, no settings and no identifier. Nothing is shared with anyone else.
+
+## Install and offline
+
+Open https://slysolutions.nl/chess/ and choose "Install" (Chrome, Edge) or "Add to Home Screen" (iPhone, Android). SlyChess then opens in its own window, with the knight as its icon.
+
+After the first visit the app also works without a connection. A service worker (`sw.js`) keeps a copy of the page and shows it at once; in the background it fetches the page again, and if that one is newer a button "Load new version" appears. It never reloads by itself, so a game in progress is not interrupted. Your game and settings stay in the browser, as before.
+
+You can also download `site/chess/index.html` and open it from disk: it works the same, only without installing.
 
 - Settings, the current game and the scores are kept in the local storage of the browser (`slychess_v1`). The theme (`bb_theme`) is shared with the other Sly apps.
 - A share link carries the game after the `#`; a browser never sends that part to a server. You make the link and you share it.
@@ -61,7 +71,7 @@ python3 src/make_og.py
 python3 src/make_icon.py
 ```
 
-`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/chess/index.html`. `make_og.py` writes the share image `site/chess/og-image.png` (needs Pillow). `make_icon.py` writes the icon, the knight of the pixel piece set (`src/icon-tab.png` for the browser tab, `src/icon-touch.png` for a shortcut on a phone; Pillow as well); `build.py` inlines both in the page as data URLs, so there is no icon file on the server. After a change to the icon run `make_icon.py` first, then `build.py`. Deploy: upload both files to `public_html/chess/`.
+`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/chess/index.html`. `make_og.py` writes the share image `site/chess/og-image.png` (needs Pillow). `make_icon.py` writes the icon, the knight of the pixel piece set (`src/icon-tab.png` for the browser tab, `src/icon-touch.png` for a shortcut on a phone; Pillow as well); `build.py` inlines both in the page as data URLs. `make_icon.py` also writes the three icons of the installed app to `site/chess/`. `manifest.webmanifest`, `sw.js` and `.htaccess` in `site/chess/` are written by hand. After a change to the icon run `make_icon.py` first, then `build.py`. Deploy: upload the files in `site/chess/` to `public_html/chess/` (after a change to the page only `index.html`).
 
 ## Address
 
