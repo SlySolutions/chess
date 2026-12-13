@@ -891,7 +891,7 @@ function fromShare(hash) {
 function pgn() {
   const d = new Date(), names = s => G.opp === 'human' ? (s === 1 ? 'White' : 'Black') : G.opp === 'cpu' && s === G.human ? 'Player' : 'SlyChess level ' + lvFor(s) + ' (' + T.en.lv[lvFor(s)] + ')';
   const res = G.over && G.cur === last() ? G.over.r : '*';
-  let h = '[Event "SlyChess"]\n[Site "slysolutions.nl/slychess"]\n[Date "' + d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + '"]\n[White "' + names(1) + '"]\n[Black "' + names(-1) + '"]\n[Result "' + res + '"]\n';
+  let h = '[Event "SlyChess"]\n[Site "slysolutions.nl/chess"]\n[Date "' + d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + '"]\n[White "' + names(1) + '"]\n[Black "' + names(-1) + '"]\n[Result "' + res + '"]\n';
   if (G.clockOn) h += '[TimeControl "' + G.min * 60 + (G.inc ? '+' + G.inc : '') + '"]\n';
   if (G.plies[0].fen !== START) h += '[SetUp "1"]\n[FEN "' + G.plies[0].fen + '"]\n';
   let no = +G.plies[0].fen.split(' ')[5] || 1, body = '';
