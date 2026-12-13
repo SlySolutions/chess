@@ -8,6 +8,13 @@
 <title>SlyChess: schaken tegen de computer, zonder dat er iets je browser verlaat</title>
 <meta name="description" content="Schaak tegen de computer in zes niveaus, met klok, hints en terugnemen. Play chess against the computer. Alles draait in je browser: geen account, geen cookies, geen tracking.">
 <meta name="theme-color" content="#F68712">
+<!--
+  SlyChess: play chess against the computer. The page makes no requests at all.
+  A Sly Solutions project · https://slysolutions.nl
+  Live page     https://slysolutions.nl/chess/
+  Source, issues and ideas: https://github.com/SlySolutions/slychess
+  License: CC BY-NC-SA 4.0 (name and logo excluded). Fonts: Manrope and Space Mono (SIL Open Font License 1.1).
+-->
 <link rel="canonical" href="https://slysolutions.nl/chess/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SlyChess">
@@ -257,7 +264,8 @@ kbd{font-family:var(--font-mono);font-size:.72rem;border:1px solid var(--line);b
 
 footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--text-2)}
 footer .sly{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
-footer .sly u{text-decoration-color:var(--accent);text-underline-offset:3px}
+footer .sly u,footer .src u{text-decoration-color:var(--accent);text-underline-offset:3px}
+footer .src{color:inherit;text-decoration:none}
 footer .sly svg{height:22px;width:26px}
 .board.blind .sq .ph{opacity:0}
 .sq.thw{background-image:linear-gradient(rgba(95,180,242,.42),rgba(95,180,242,.42))}
@@ -440,6 +448,7 @@ footer .sly svg{height:22px;width:26px}
   <footer>
     <a class="sly" href="https://slysolutions.nl" rel="noopener" target="_blank" title="Sly Solutions">{{BRAND_SVG_SMALL}}<span><span data-i18n-html="footA"></span> · <u>slysolutions.nl</u> ↗</span></a>
     <span data-i18n="footB"></span>
+    <a class="src" href="https://github.com/SlySolutions/slychess" rel="noopener noreferrer" target="_blank"><u data-i18n="footSrc"></u> ↗</a>
   </footer>
 </div>
 

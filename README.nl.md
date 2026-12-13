@@ -1,21 +1,73 @@
 # SlyChess
 
-Schaken tegen de computer in je browser. Een Sly Solutions-project (https://slysolutions.nl). Adres: https://slysolutions.nl/chess/ (https://slysolutions.nl/slychess/ verwijst door).
+**Schaken tegen de computer, in de browser.**
+Eén HTML-bestand: geen server, geen account, geen cookies, geen statistieken en geen enkel netwerkverzoek. Nederlands en Engels.
 
-- Eén los HTML-bestand (ongeveer 200 KB), geen enkel netwerkverzoek. De Content-Security-Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
-- Eigen schaakengine (`src/engine.js`), gecontroleerd met perft op zes standaardstellingen.
-- Zes niveaus (Pion tot Koning), klok met standaardtijden en eigen tijd, slepen of tikken met vastklikken op geldige velden, hints in vier stappen met 1 tot 3 suggesties, terug en vooruit, evaluatiebalk, openingsnamen, PGN en FEN.
-- "Kopieer link" zet de hele partij in het deel van de URL na `#`. Dat deel stuurt een browser nooit naar een server. Open de link waar je wilt om verder te spelen.
-- Nederlands en Engels, licht, donker en nerd (pixelstukken, engine-log, perft-knop).
+Live: **https://slysolutions.nl/chess/** (sinds 10 december 2026, op dit adres sinds 13 december 2026). https://slysolutions.nl/slychess/ verwijst door.
+
+*English: see [README.md](README.md). Ontwerpkeuzes: [docs/BESLISSINGEN.md](docs/BESLISSINGEN.md).*
+
+## Wat het doet
+
+- Zes niveaus, van Pion tot Koning. De lage niveaus kijken maar een of twee zetten vooruit en maken expres menselijke fouten; de hoge niveaus rekenen dieper en nemen meer tijd. De bedenktijd van de computer is ook zelf in te stellen.
+- Drie manieren van spelen: tegen de computer, met twee spelers op één apparaat, of kijkmodus (computer tegen computer).
+- Slepen of tikken. Alleen geldige zetten zijn mogelijk, en de geldige velden lichten op als een stuk in de buurt komt. Werkt op een telefoon en op een pc.
+- Klok met de gebruikelijke standaardtijden en een eigen tijd, of zonder klok.
+- Hints achter een schuifje, zodat niet alles meteen wordt prijsgegeven: welk stuk, de zet, de zet met het antwoord, het plan. Eén tot drie suggesties.
+- Terug en vooruit door de hele partij, ook met een andere voortzetting.
+- Blundercoach (optie): waarschuwt voordat een grote fout gespeeld wordt en biedt aan de zet terug te nemen.
+- Analyse na afloop: beste en slechtste zet per speler, blunders en foutjes, percentage "first time right".
+- Uitleg-knop aan het einde van een partij: waarom het schaakmat of pat is, per veld uitgeschreven en met pijlen op het bord getekend. Bij de andere eindes een korte uitleg van de regel.
+- Evaluatiebalk, openingsnamen, een duidelijke pijl voor de zet die de computer net deed.
+- Kopieer link: de hele partij gaat in het deel van de URL na `#`. Open de link waar je wilt om verder te spelen. Aan het einde van een partij is er een link om het resultaat te delen.
+- PGN (kopiëren of downloaden) en FEN (kopiëren of een stelling laden).
+- Nederlands en Engels. Thema's: auto, licht, donker en nerd, in de stijl van slysolutions.nl. Drie sets stukken: klassiek, pixel en letters.
+
+### Nerd-modus
+
+Het nerd-thema heeft pixelstukken en een paar extra's die de andere thema's niet tonen:
+
+- `search.tree`: kijk live mee welke zetten de engine per diepte probeert, welke de beste is en welke hij verwerpt.
+- Dreigingskaart: kleurt elk veld dat wit of zwart aanvalt.
+- `engine.cfg`: bouw je eigen tegenstander met zoekdiepte, tijd per zet, ruis, kans op zomaar een zet en durf.
+- `engine.log` met een opdrachtregel (`help` toont de opdrachten) en een perft-knop.
+- 8-bit geluid en een paar verborgen grapjes.
+
+## Privacy als uitgangspunt
+
+De pagina doet geen enkel verzoek. Lettertypen, stukken en geluid zitten in het ene HTML-bestand (ongeveer 235 KB). De Content Security Policy is `default-src 'none'`: de browser zelf houdt tegen dat er iets de pagina verlaat.
+
+- Instellingen, de lopende partij en de scores staan in de lokale opslag van de browser (`slychess_v1`). Het thema (`bb_theme`) wordt gedeeld met de andere Sly-apps.
+- Een deellink draagt de partij na de `#`; dat deel stuurt een browser nooit naar een server. Jij maakt de link en jij deelt hem.
+- De enige wegen de pagina uit zijn de links in de voettekst: naar slysolutions.nl en naar deze repository. Ze openen als je erop tikt, en de pagina stuurt geen referrer mee.
+
+## De engine
+
+De engine in `src/engine.js` is eigen werk en heeft geen afhankelijkheden.
+
+- 0x88-bord, geldige zetten met make en unmake, Zobrist-hashing.
+- Alpha-beta (principal variation search) met iteratief verdiepen, quiescence, een transpositietabel, null move, late move reductions, killer moves en history.
+- Evaluatie: materiaal, veldtabellen per stuk en een extra term om gewonnen eindspelen af te maken.
+- De zetgeneratie is gecontroleerd met perft op zes standaardstellingen (bijvoorbeeld 4.865.609 stellingen vanaf de beginstand op diepte 5).
+- Hij draait in een Web Worker uit een blob van de pagina zelf, zodat bord en klok soepel blijven terwijl hij rekent.
+
+Het is een kleine engine die bedoeld is om leuk tegen te spelen, geen partij voor de sterke engines.
 
 ## Bouwen
 
 ```
 python3 src/build.py
+python3 src/make_og.py
 ```
 
-Schrijft `site/chess/index.html`. `python3 src/make_og.py` schrijft de deelafbeelding `site/chess/og-image.png`. Plaatsen: beide bestanden uploaden naar `public_html/chess/` (cPanel uploadt één bestand per keer).
+`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/chess/index.html`. `make_og.py` schrijft de deelafbeelding `site/chess/og-image.png` (heeft Pillow nodig). Plaatsen: beide bestanden uploaden naar `public_html/chess/`.
 
 ## Adres
 
-De app draait op `/chess/`. Het oude adres `/slychess/` antwoordt met een 301 uit een `.htaccess` in die map (bewaard in `Apps/sly-lab/redirects/slychess/`). Een deellink blijft op beide adressen werken: het deel na `?` geeft de server door, en het deel na `#` plakt de browser zelf weer achter het nieuwe adres. Bewaarde partijen en instellingen (`slychess_v1` in de lokale opslag) horen bij het domein en niet bij het pad, dus die staan er op het nieuwe adres nog.
+De app draait op `/chess/`. Het oude adres `/slychess/` antwoordt met een 301. Een deellink blijft op beide adressen werken: de server geeft het deel na `?` door, en de browser plakt het deel na `#` weer achter het nieuwe adres. Opgeslagen partijen en instellingen horen bij het domein, niet bij de map, en staan er dus nog op het nieuwe adres.
+
+## Licentie
+
+CC BY-NC-SA 4.0, zie [LICENSE](LICENSE) en [NOTICE](NOTICE). De naam "SlyChess" en het logo van Sly Solutions vallen niet onder die licentie. De lettertypen Manrope en Space Mono houden hun eigen licentie (SIL Open Font License 1.1).
+
+Een Sly Solutions-project · https://slysolutions.nl
