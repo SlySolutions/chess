@@ -1,0 +1,7 @@
+SlyChess: Copyright (c) 2026 Sly Solutions (https://slysolutions.nl)
+Licensed under CC BY-NC-SA 4.0, see LICENSE. The name "SlyChess" and the Sly Solutions logo are not covered by that license.
+
+Third-party components keep their own licenses:
+- Manrope and Space Mono fonts (SIL Open Font License 1.1), inlined in the build.
+
+Everything else is own work: the chess engine (move generation, search and evaluation), the piece drawings, the sounds and the share image. The piece-square tables follow the widely published "simplified evaluation function" values by Tomasz Michniewski. There is no runtime data source: the page makes no requests.
