@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """SlyChess icon: writes icon-touch.png (180x180, full square) and icon-tab.png (64x64, rounded, transparent corners)
-next to this script. build.py inlines both in the page as data URLs, so the icon needs no extra file on the server,
-causes no network request and travels along when the page is saved and opened locally.
+next to this script. build.py inlines both in the page as data URLs, so they travel along when the page is saved and
+opened locally. Also writes icon-192.png, icon-512.png and icon-maskable-512.png to ../site/chess/: the icons that
+manifest.webmanifest names for the installed app.
 
 The drawing: the knight of the pixel piece set (the same 12 x 12 grid as BITS in app.js), orange on the dark site
 colour, standing on an amber base. Every cell of the grid is a whole number of pixels (4 in the tab icon, 10 in the
@@ -35,10 +36,16 @@ def draw(size, rounded, cell):
                             fill=AMBER if y >= 10 else ORANGE)
     return im
 
-for name, size, rounded, cell in (('icon-touch.png', 180, False, 10), ('icon-tab.png', 64, True, 4)):
+SITE = os.path.join(H, '..', 'site', 'chess')
+# In src/, inlined by build.py: the icon for a phone shortcut and for the browser tab.
+# In site/chess/, named by manifest.webmanifest: the icons of the installed app. In the maskable one the phone cuts
+# its own shape (often a circle) out of the square, so the knight stays within the middle 80 percent.
+for folder, name, size, rounded, cell in ((H, 'icon-touch.png', 180, False, 10), (H, 'icon-tab.png', 64, True, 4),
+                                          (SITE, 'icon-192.png', 192, False, 11), (SITE, 'icon-512.png', 512, False, 30),
+                                          (SITE, 'icon-maskable-512.png', 512, False, 26)):
     im = draw(size, rounded, cell)
     if not rounded:
         im = im.convert('RGB')
-    out = os.path.join(H, name)
+    out = os.path.join(folder, name)
     im.save(out, optimize=True)
     print('written', name, os.path.getsize(out), 'bytes')
