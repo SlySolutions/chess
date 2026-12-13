@@ -34,7 +34,7 @@ nl: {
   rMate: 'Schaakmat. {c} wint', rStale: 'Pat: remise', rFifty: 'Remise (50 zetten zonder slag of pionzet)', rRep: 'Remise (drie keer dezelfde stelling)', rMat: 'Remise (te weinig materiaal)',
   rTime: 'Tijd op. {c} wint', rResign: '{l} geeft op. {c} wint', rAgree: 'Remise overeengekomen', youWin: 'Gewonnen!', youLose: 'Verloren', itsDraw: 'Remise',
   drawNo: 'De computer wil doorspelen.', drawYes: 'De computer neemt remise aan.',
-  copied: 'Gekopieerd', linkCopied: 'Link gekopieerd. Open hem waar je maar wilt.', loaded: 'Partij geladen uit de link', resumed: 'Je vorige partij staat klaar',
+  updReady: 'Nieuwe versie laden', copied: 'Gekopieerd', linkCopied: 'Link gekopieerd. Open hem waar je maar wilt.', loaded: 'Partij geladen uit de link', resumed: 'Je vorige partij staat klaar',
   pieces: ['', 'pion', 'paard', 'loper', 'toren', 'dame', 'koning'], lv: ['', 'Pion', 'Paard', 'Loper', 'Toren', 'Dame', 'Koning', 'Sly'],
   lvd: ['', 'Net begonnen: zet vaak zomaar iets en laat stukken hangen.', 'Beginner: pakt wat er te pakken valt, maar vergist zich geregeld.', 'Gezellige tegenstander: speelt redelijk en mist af en toe iets.', 'Serieus: rekent een paar zetten diep, ongeveer 1 seconde per zet.', 'Sterk: denkt tot 2,5 seconde per zet en straft fouten af.', 'Op zijn sterkst: tot 6 seconden per zet. Succes.', 'De Vos zelf: tot 10 seconden per zet. Geen verspilling, elke zet telt.'],
   nerdCol: 'groen = wit · oranje = zwart', oBlind: 'Blindschaken (stukken verborgen)', player: 'Speler', sharedGame: 'Gedeelde partij: blader met Terug en Vooruit', loadedShared: 'Gedeelde partij geladen', shareRes: 'Deel resultaat', resCopied: 'Resultaat met link gekopieerd',
@@ -83,7 +83,7 @@ en: {
   rMate: 'Checkmate. {c} wins', rStale: 'Stalemate: draw', rFifty: 'Draw (50 moves without capture or pawn move)', rRep: 'Draw (threefold repetition)', rMat: 'Draw (insufficient material)',
   rTime: 'Out of time. {c} wins', rResign: '{l} resigns. {c} wins', rAgree: 'Draw agreed', youWin: 'You won!', youLose: 'You lost', itsDraw: 'Draw',
   drawNo: 'The computer wants to play on.', drawYes: 'The computer accepts the draw.',
-  copied: 'Copied', linkCopied: 'Link copied. Open it anywhere you like.', loaded: 'Game loaded from the link', resumed: 'Your previous game is ready',
+  updReady: 'Load new version', copied: 'Copied', linkCopied: 'Link copied. Open it anywhere you like.', loaded: 'Game loaded from the link', resumed: 'Your previous game is ready',
   pieces: ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'], lv: ['', 'Pawn', 'Knight', 'Bishop', 'Rook', 'Queen', 'King', 'Sly'],
   lvd: ['', 'Just started: often plays something random and leaves pieces hanging.', 'Beginner: grabs what it can, but slips up regularly.', 'Friendly opponent: plays decently and misses something now and then.', 'Serious: calculates a few moves deep, about 1 second per move.', 'Strong: thinks up to 2.5 seconds per move and punishes mistakes.', 'At full strength: up to 6 seconds per move. Good luck.', 'The Fox itself: up to 10 seconds per move. No waste, every move counts.'],
   nerdCol: 'green = white · orange = black', oBlind: 'Blindfold chess (pieces hidden)', player: 'Player', sharedGame: 'Shared game: browse with Back and Forward', loadedShared: 'Shared game loaded', shareRes: 'Share result', resCopied: 'Result and link copied',
@@ -1003,8 +1003,14 @@ const shared = fromShare(location.hash);
 if (shared) { G = shared; clearHash(); msg = shared.shared ? 'loadedShared' : 'loaded'; }
 else if (saved && saved.G) { try { G = buildGame(saved.G); if (G && G.plies.length > 1) msg = 'resumed'; } catch (e) { G = null; } }
 applyLang();
-log('SlyChess engine ready · own code, no libraries'); log('net: 0 requests · CSP default-src \'none\' · storage: localStorage only');
+log('SlyChess engine ready · own code, no libraries'); log('net: no requests to others · CSP default-src \'none\' · storage: localStorage only');
 if (G) startGame(); else newGame();
 if (msg) toast(t(msg));
+/* The service worker (sw.js) says when a newer page has been stored: offer it, never reload by itself (a game may be on). */
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'updated' || $('#updbtn')) return;
+  const b = document.createElement('button'); b.id = 'updbtn'; b.type = 'button'; b.className = 'btn primary upd'; b.dataset.i18n = 'updReady'; b.textContent = t('updReady');
+  b.addEventListener('click', () => location.reload()); document.body.appendChild(b);
+});
 window.SlyChessDebug = { E, get G() { return G; }, get S() { return S; } };
 })();
