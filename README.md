@@ -58,9 +58,10 @@ It is a small engine made to be fun to play against, not a match for the strong 
 ```
 python3 src/build.py
 python3 src/make_og.py
+python3 src/make_icon.py
 ```
 
-`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/chess/index.html`. `make_og.py` writes the share image `site/chess/og-image.png` (needs Pillow). Deploy: upload both files to `public_html/chess/`.
+`build.py` reads `src/app_template.html`, inlines the fonts, the logo, `engine.js` and `app.js`, computes the CSP hashes and writes `site/chess/index.html`. `make_og.py` writes the share image `site/chess/og-image.png` (needs Pillow). `make_icon.py` writes the icon, the knight of the pixel piece set (`src/icon-tab.png` for the browser tab, `src/icon-touch.png` for a shortcut on a phone; Pillow as well); `build.py` inlines both in the page as data URLs, so there is no icon file on the server. After a change to the icon run `make_icon.py` first, then `build.py`. Deploy: upload both files to `public_html/chess/`.
 
 ## Address
 

@@ -4,13 +4,17 @@
 Assembles ../site/chess/index.html from app_template.html, engine.js and app.js. Fonts and the logo are
 inlined so the page is one self-contained file. The Content-Security-Policy meta tag gets a sha256 hash per
 inline script and allows no connections at all, so the browser enforces "nothing leaves this page". The only
-extra permission is worker-src blob: for the engine, which runs in a Worker built from the page's own code."""
+extra permission is worker-src blob: for the engine, which runs in a Worker built from the page's own code.
+
+The icon (icon-tab.png for the browser tab, icon-touch.png for a shortcut on a phone, both made by make_icon.py) is
+inlined as a data URL too: no icon file on the server and no request for one."""
 import base64, hashlib, os, re
 H = os.path.dirname(os.path.abspath(__file__))
 S = lambda p: open(os.path.join(H, p), encoding='utf-8').read()
 B = lambda p: base64.b64encode(open(os.path.join(H, p), 'rb').read()).decode()
 ASSETS = {
     '{{FONT_MANROPE}}': B('fonts/manrope.woff2'), '{{FONT_MONO400}}': B('fonts/spacemono400.woff2'), '{{FONT_MONO700}}': B('fonts/spacemono700.woff2'),
+    '{{ICON_TAB}}': B('icon-tab.png'), '{{ICON_TOUCH}}': B('icon-touch.png'),
     '{{BRAND_SVG_SMALL}}': S('brand.svg').replace('class="icon o"', ''),
     '{{ENGINE_JS}}': S('engine.js'), '{{APP_JS}}': S('app.js'),
 }

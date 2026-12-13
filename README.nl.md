@@ -58,9 +58,10 @@ Het is een kleine engine die bedoeld is om leuk tegen te spelen, geen partij voo
 ```
 python3 src/build.py
 python3 src/make_og.py
+python3 src/make_icon.py
 ```
 
-`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/chess/index.html`. `make_og.py` schrijft de deelafbeelding `site/chess/og-image.png` (heeft Pillow nodig). Plaatsen: beide bestanden uploaden naar `public_html/chess/`.
+`build.py` leest `src/app_template.html`, zet de lettertypen, het logo, `engine.js` en `app.js` erin, berekent de CSP-hashes en schrijft `site/chess/index.html`. `make_og.py` schrijft de deelafbeelding `site/chess/og-image.png` (heeft Pillow nodig). `make_icon.py` schrijft het pictogram, het paard uit de pixelstukken (`src/icon-tab.png` voor het tabblad, `src/icon-touch.png` voor een snelkoppeling op een telefoon; ook Pillow); `build.py` zet beide als data-URL in de pagina, dus er staat geen pictogrambestand op de server. Na een wijziging aan het pictogram eerst `make_icon.py` draaien, dan `build.py`. Plaatsen: beide bestanden uploaden naar `public_html/chess/`.
 
 ## Adres
 
