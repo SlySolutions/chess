@@ -271,7 +271,11 @@ footer .sly{display:flex;align-items:center;gap:8px;text-decoration:none;color:i
 footer .sly u,footer .src u{text-decoration-color:var(--accent);text-underline-offset:3px}
 footer .src{color:inherit;text-decoration:none}
 footer .sly svg{height:22px;width:26px}
-.board.blind .sq .ph{opacity:0}
+.board.blind .sq .ph,.board.blind .gone{opacity:0}
+.gone{position:absolute;right:3%;top:3%;width:42%;height:42%;border-radius:50%;background:#C62F3F;box-shadow:0 0 0 1px rgba(255,255,255,.55);z-index:3;pointer-events:none;transform-origin:100% 0}
+.gone.new{animation:gone .8s ease-in-out backwards}
+@keyframes gone{0%,30%{transform:scale(2.24);border-radius:8%}100%{transform:none;border-radius:50%}}
+:root[data-theme="nerd"] .gone{border-radius:0;background:#5E1020}
 .sq.thw{background-image:linear-gradient(rgba(95,180,242,.42),rgba(95,180,242,.42))}
 .sq.thb{background-image:linear-gradient(rgba(246,135,18,.40),rgba(246,135,18,.40))}
 .sq.thw.thb{background-image:linear-gradient(135deg,rgba(95,180,242,.48) 50%,rgba(246,135,18,.46) 50%)}
@@ -408,6 +412,7 @@ footer .sly svg{height:22px;width:26px}
         <summary><h2 data-i18n="optTitle"></h2></summary>
         <div class="fld" style="margin-top:0"><label for="oSound" data-i18n="oSound"></label><input type="checkbox" id="oSound"></div>
         <div class="fld"><label for="oDots" data-i18n="oDots"></label><input type="checkbox" id="oDots"></div>
+        <div class="fld"><label for="oGone" data-i18n="oGone"></label><input type="checkbox" id="oGone"></div>
         <div class="fld"><label for="oEval" data-i18n="oEval"></label><input type="checkbox" id="oEval"></div>
         <div class="fld"><label for="oQueen" data-i18n="oQueen"></label><input type="checkbox" id="oQueen"></div>
         <div class="fld"><label for="oArrow" data-i18n="oArrow"></label><input type="checkbox" id="oArrow"></div>

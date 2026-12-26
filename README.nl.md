@@ -15,6 +15,7 @@ Live: **https://slysolutions.nl/chess/** (sinds 10 december 2026, op dit adres s
 - Klok met de gebruikelijke standaardtijden en een eigen tijd, of zonder klok.
 - Hints achter een schuifje, zodat niet alles meteen wordt prijsgegeven: welk stuk, de zet, de zet met het antwoord, het plan. Eén tot drie suggesties.
 - Terug en vooruit door de hele partij, ook met een andere voortzetting.
+- Geslagen stuk laten zien (optie, staat standaard aan): het kleurt rood, krimpt naar de hoek van zijn veld en blijft daar staan tot de volgende zet. Tijdens het spel aan en uit te zetten.
 - Blundercoach (optie): waarschuwt voordat een grote fout gespeeld wordt en biedt aan de zet terug te nemen.
 - Analyse na afloop: beste en slechtste zet per speler, blunders en foutjes, percentage "first time right".
 - Uitleg-knop aan het einde van een partij: waarom het schaakmat of pat is, per veld uitgeschreven en met pijlen op het bord getekend. Bij de andere eindes een korte uitleg van de regel.

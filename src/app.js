@@ -37,7 +37,7 @@ nl: {
   updReady: 'Nieuwe versie laden', copied: 'Gekopieerd', linkCopied: 'Link gekopieerd. Open hem waar je maar wilt.', loaded: 'Partij geladen uit de link', resumed: 'Je vorige partij staat klaar',
   pieces: ['', 'pion', 'paard', 'loper', 'toren', 'dame', 'koning'], lv: ['', 'Pion', 'Paard', 'Loper', 'Toren', 'Dame', 'Koning', 'Sly'],
   lvd: ['', 'Net begonnen: zet vaak zomaar iets en laat stukken hangen.', 'Beginner: pakt wat er te pakken valt, maar vergist zich geregeld.', 'Gezellige tegenstander: speelt redelijk en mist af en toe iets.', 'Serieus: rekent een paar zetten diep, ongeveer 1 seconde per zet.', 'Sterk: denkt tot 2,5 seconde per zet en straft fouten af.', 'Op zijn sterkst: tot 6 seconden per zet. Succes.', 'De Vos zelf: tot 10 seconden per zet. Geen verspilling, elke zet telt.'],
-  nerdCol: 'groen = wit · oranje = zwart', oBlind: 'Blindschaken (stukken verborgen)', player: 'Speler', sharedGame: 'Gedeelde partij: blader met Terug en Vooruit', loadedShared: 'Gedeelde partij geladen', shareRes: 'Deel resultaat', resCopied: 'Resultaat met link gekopieerd',
+  nerdCol: 'groen = wit · oranje = zwart', oGone: 'Geslagen stuk laten zien', oBlind: 'Blindschaken (stukken verborgen)', player: 'Speler', sharedGame: 'Gedeelde partij: blader met Terug en Vooruit', loadedShared: 'Gedeelde partij geladen', shareRes: 'Deel resultaat', resCopied: 'Resultaat met link gekopieerd',
   shWon: 'Ik won van SlyChess niveau {n} ({l}) in {z} zetten{h}.', shLost: 'SlyChess niveau {n} ({l}) won van mij in {z} zetten{h}.', shDraw: 'Remise tegen SlyChess niveau {n} ({l}) na {z} zetten{h}.', sh2p: 'Partij van {z} zetten op SlyChess, uitslag {r}.',
   shNoHint: ', zonder hints', shHints: ', met {k} hint(s)', shSee: 'Bekijk de partij:', shBy: 'SlyChess is een Sly Solutions-project: schaken zonder account, cookies of tracking.',
   oppDemo: 'Kijken', lv2: 'Niveau zwart', oCoach: 'Blundercoach (waarschuwt bij een grote fout)', coachBusy: 'Coach kijkt mee', coachWarn: 'Weet je het zeker? Deze zet kost je waarschijnlijk {w}.', coachMate: 'Weet je het zeker? Na deze zet loop je mat.', coachReply: 'Het antwoord kan zijn: {m}.', coachBack: 'Terugnemen', coachGo: 'Toch spelen',
@@ -86,7 +86,7 @@ en: {
   updReady: 'Load new version', copied: 'Copied', linkCopied: 'Link copied. Open it anywhere you like.', loaded: 'Game loaded from the link', resumed: 'Your previous game is ready',
   pieces: ['', 'pawn', 'knight', 'bishop', 'rook', 'queen', 'king'], lv: ['', 'Pawn', 'Knight', 'Bishop', 'Rook', 'Queen', 'King', 'Sly'],
   lvd: ['', 'Just started: often plays something random and leaves pieces hanging.', 'Beginner: grabs what it can, but slips up regularly.', 'Friendly opponent: plays decently and misses something now and then.', 'Serious: calculates a few moves deep, about 1 second per move.', 'Strong: thinks up to 2.5 seconds per move and punishes mistakes.', 'At full strength: up to 6 seconds per move. Good luck.', 'The Fox itself: up to 10 seconds per move. No waste, every move counts.'],
-  nerdCol: 'green = white · orange = black', oBlind: 'Blindfold chess (pieces hidden)', player: 'Player', sharedGame: 'Shared game: browse with Back and Forward', loadedShared: 'Shared game loaded', shareRes: 'Share result', resCopied: 'Result and link copied',
+  nerdCol: 'green = white · orange = black', oGone: 'Show the captured piece', oBlind: 'Blindfold chess (pieces hidden)', player: 'Player', sharedGame: 'Shared game: browse with Back and Forward', loadedShared: 'Shared game loaded', shareRes: 'Share result', resCopied: 'Result and link copied',
   shWon: 'I beat SlyChess level {n} ({l}) in {z} moves{h}.', shLost: 'SlyChess level {n} ({l}) beat me in {z} moves{h}.', shDraw: 'A draw against SlyChess level {n} ({l}) after {z} moves{h}.', sh2p: 'A game of {z} moves on SlyChess, result {r}.',
   shNoHint: ', without hints', shHints: ', with {k} hint(s)', shSee: 'Replay the game:', shBy: 'SlyChess is a Sly Solutions project: chess without account, cookies or tracking.',
   oppDemo: 'Watch', lv2: 'Level for Black', oCoach: 'Blunder coach (warns before a big mistake)', coachBusy: 'Coach is checking', coachWarn: 'Are you sure? This move probably costs you {w}.', coachMate: 'Are you sure? After this move you get mated.', coachReply: 'The reply could be: {m}.', coachBack: 'Take back', coachGo: 'Play it anyway',
@@ -172,7 +172,7 @@ function pieceHtml(p) {
 }
 
 /* ---------- State ---------- */
-const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', clk: '10+0', min: 10, inc: 0, sound: true, dots: true, evalbar: false, queen: false, blind: false, coach: false, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 6, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
+const DEF = { lang: (navigator.language || 'nl').toLowerCase().indexOf('nl') === 0 ? 'nl' : 'en', opp: 'cpu', level: 3, color: 'w', clk: '10+0', min: 10, inc: 0, sound: true, dots: true, evalbar: false, queen: false, blind: false, coach: false, gone: true, level2: 5, think: 0, arrow: true, threat: false, secret: false, custom: false, cd: 6, ct: 20, cn: 0, cr: 0, cb: 30, set: 'auto', hd: 1, hc: 1, stats: {} };
 let S = Object.assign({}, DEF), G = null, LM = [];
 let animMs = 200, coaching = false, coachEl = null, ready = false, sel = -1, drag = null, near = -1, ghost = null, promoEl = null, thinking = false, turnSeq = 0, hint = null, pre = null, evalW = null, cpuScore = null;
 const clock = { t: [0, 0], last: performance.now(), paused: false };
@@ -562,6 +562,20 @@ function renderBoard(anim) {
   }
 }
 
+/* What was just captured: the piece turns red, shrinks to the corner of its square and stays there until the next move.
+   Derived from the move itself, so stepping back and forward through the game shows it too. En passant: on the pawn's own square. */
+let goneEl = null, goneKey = '';
+function drawGone() {
+  const ply = G.plies[G.cur], cap = S.gone && ply.m ? ply.m >>> 20 : 0, key = cap ? [G.id, G.cur, ply.u, curSet()].join() : '';
+  if (key === goneKey) return;
+  const fresh = goneKey.split(',').slice(0, 3).join() !== key.split(',').slice(0, 3).join();
+  if (goneEl) goneEl.remove(); goneEl = null; goneKey = key;
+  if (!cap) return;
+  const to = (ply.m >> 7) & 127, sq = ((ply.m >> 17) & 7) === 1 ? to + 16 * sideAt(G.cur) : to;
+  goneEl = document.createElement('span'); goneEl.className = 'gone' + (fresh ? ' new' : ''); goneEl.setAttribute('aria-hidden', 'true');
+  goneEl.style.animationDelay = animMs + 'ms'; goneEl.innerHTML = pieceHtml(cap * sideAt(G.cur)); sqEl[sq].appendChild(goneEl);
+}
+
 /* Pointer: tap-tap or drag. While dragging, the nearest legal square lights up and the piece snaps to it. */
 function sqAt(x, y) {
   const r = board.getBoundingClientRect(), s = r.width / 8, c = Math.floor((x - r.left) / s), w = Math.floor((y - r.top) / s);
@@ -803,7 +817,7 @@ function renderStats() {
   $('#stat').innerHTML = '<div><b>' + st.w + '</b><span>' + t('won') + '</span></div><div><b>' + st.d + '</b><span>' + t('drawn') + '</span></div><div><b>' + st.l + '</b><span>' + t('lost') + '</span></div>';
   $('#statLv').textContent = useCustom(1) ? t('custom7') : t('level') + ' ' + lvFor(1) + ' · ' + t('lv')[lvFor(1)];
 }
-function render(anim) { renderBoard(anim); renderBars(); renderStatus(); renderMoves(); renderHint(); drawEval(); renderStats(); drawExplain(); }
+function render(anim) { renderBoard(anim); drawGone(); renderBars(); renderStatus(); renderMoves(); renderHint(); drawEval(); renderStats(); drawExplain(); }
 
 /* ---------- Settings panel ---------- */
 function renderSettings() {
@@ -822,7 +836,7 @@ function renderSettings() {
   $('#clockCustom').hidden = S.clk !== 'custom';
   $('[data-step="min"] output').textContent = S.min + ' ' + t('minShort'); $('[data-step="inc"] output').textContent = S.inc + ' s'; $('[data-step="hc"] output').textContent = S.hc;
   $('#rngHint').value = S.hd;
-  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oEval').checked = S.evalbar; $('#oQueen').checked = S.queen; $('#oBlind').checked = S.blind; $('#cli').placeholder = t('cliPh');
+  $('#oSound').checked = S.sound; $('#oDots').checked = S.dots; $('#oEval').checked = S.evalbar; $('#oQueen').checked = S.queen; $('#oBlind').checked = S.blind; $('#oGone').checked = S.gone; $('#cli').placeholder = t('cliPh');
   $('#selSet').innerHTML = ['auto', 'classic', 'pixel', 'letters'].map(v => '<option value="' + v + '"' + (v === S.set ? ' selected' : '') + '>' + t('set' + v[0].toUpperCase() + v.slice(1)) + '</option>').join('');
 }
 function applyLang() {
@@ -955,6 +969,7 @@ $('#oSound').onchange = e => { S.sound = e.target.checked; save(); if (S.sound) 
 $('#oDots').onchange = e => { S.dots = e.target.checked; paintMarks(); save(); };
 $('#oEval').onchange = e => { S.evalbar = e.target.checked; drawEval(); save(); if (S.evalbar && !job && !thinking) bgEval(); };
 $('#oQueen').onchange = e => { S.queen = e.target.checked; save(); };
+$('#oGone').onchange = e => { S.gone = e.target.checked; drawGone(); save(); };
 $('#oBlind').onchange = e => { S.blind = e.target.checked; renderStatus(); save(); };
 $('#bShare').onclick = shareResult; $('#bWhy').onclick = toggleExplain;
 $('#oCoach').onchange = e => { S.coach = e.target.checked; save(); if (S.coach && !job && !thinking && !coaching) bgEval(); };

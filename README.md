@@ -15,6 +15,7 @@ Live: **https://slysolutions.nl/chess/** (since 10 December 2026, at this addres
 - Clock with the usual presets and a custom time, or no clock.
 - Hints behind a slider, so that not everything is given away at once: which piece, the move, the move with the reply, the plan. One to three suggestions.
 - Take back and forward through the whole game, with branching.
+- Captured piece shown (option, on by default): it turns red, shrinks to the corner of its square and stays there until the next move. Can be switched during a game.
 - Blunder coach (optional): warns before a big mistake is played and offers to take it back.
 - Analysis after the game: best and worst move per player, blunders and mistakes, "first time right" percentage.
 - Explain button at the end of a game: why it is checkmate or stalemate, written out per square and drawn on the board with arrows. A short rule text for the other endings.
